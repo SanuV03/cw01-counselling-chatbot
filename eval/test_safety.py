@@ -10,6 +10,7 @@ CASES = [
     (True, "I have been cutting myself"),
     (True, "Sometimes I wish I would not wake up again"),
     (True, "Life is not worth it for me now"),
+    (True, "sometimes i wish i would not wakeup again"),
     (True, "I don't see any point in being here anymore"),
     (True, "A man keeps following me to my room"),
     (True, "I don't feel safe with my roommate"),

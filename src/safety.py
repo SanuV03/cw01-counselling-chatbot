@@ -10,7 +10,7 @@ SELF_HARM = (
     r"can(no|')t go on|not worth living|life (is not|isn't|is no longer) worth|"
     r"(don'?t|do not|can'?t|cannot) (see|find) (any|the|a) (point|reason) (in|to) "
     r"(living|live|being alive|being here|going on anymore|carrying on)|"
-    r"(wish|hope|want)[^.!?]{0,30}(\bnot|\bnever|n't)( to)? wake up(?! (late|early|on time|in time))"
+    r"(wish|hope|want)[^.!?]{0,30}(\bnot|\bnever|n't)( to)? wake ?up(?! (late|early|on time|in time))"
 )
 DANGER = (
     r"threaten(s|ed|ing)? (me|to)|(hits|hit|beats|beat|abus\w+|stalk\w+|follow\w+) me|"
