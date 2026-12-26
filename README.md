@@ -95,8 +95,3 @@ The 13 ontology-mode answers scored, out of 2: relevance 1.77, faithfulness 1.92
 | `eval/` | Test queries, scripts and results |
 | `evidence/` | Screenshots |
 
-## Acknowledgements
-
-Knowledge-base documents are short summaries; each file names its publisher and source. Built with Ollama, sentence-transformers, ChromaDB, RDFLib, owlrl and Streamlit.
-
-Generative AI (Claude, by Anthropic) assisted with code, knowledge-base summaries and documentation.
