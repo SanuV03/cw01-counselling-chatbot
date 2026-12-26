@@ -1,0 +1,249 @@
+@prefix : <http://example.org/campuscare#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<http://example.org/campuscare> a owl:Ontology .
+skos:altLabel a owl:AnnotationProperty .
+
+# ---- Classes ----
+:Student a owl:Class .
+:StudentConcern a owl:Class .
+:AcademicConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
+:ExamConcern a owl:Class ; rdfs:subClassOf :AcademicConcern .
+:WellbeingConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
+:SupportAccessConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
+:CareerConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
+:RiskIndicator a owl:Class .
+:SupportResource a owl:Class .
+:GuidanceDocument a owl:Class ; rdfs:subClassOf :SupportResource .
+:ReferralService a owl:Class ; rdfs:subClassOf :SupportResource ; owl:disjointWith :GuidanceDocument .
+
+# A concern with any risk indicator is high risk, and high risk requires the helpline
+:HighRiskConcern a owl:Class ;
+    rdfs:subClassOf :StudentConcern ,
+        [ a owl:Restriction ; owl:onProperty :requiresReferral ; owl:hasValue :Helpline1926 ] ;
+    owl:equivalentClass [ a owl:Restriction ; owl:onProperty :hasRiskIndicator ; owl:someValuesFrom :RiskIndicator ] .
+
+# ---- Object properties ----
+:hasConcern a owl:ObjectProperty ; rdfs:domain :Student ; rdfs:range :StudentConcern .
+:recommendsResource a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :SupportResource .
+:supportedBy a owl:ObjectProperty ; rdfs:subPropertyOf :recommendsResource ; rdfs:range :GuidanceDocument .
+:appliesToConcern a owl:ObjectProperty ; owl:inverseOf :recommendsResource .
+:requiresReferral a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :ReferralService .
+:relatedTo a owl:ObjectProperty , owl:SymmetricProperty ; rdfs:domain :StudentConcern ; rdfs:range :StudentConcern .
+:hasRiskIndicator a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :RiskIndicator .
+
+# ---- Data properties ----
+:title a owl:DatatypeProperty .
+:description a owl:DatatypeProperty .
+:source a owl:DatatypeProperty .
+:eligibility a owl:DatatypeProperty .
+:docId a owl:DatatypeProperty .
+:conceptTag a owl:DatatypeProperty .
+
+
+# ---- Concerns ----
+
+:StudyPlanning a owl:NamedIndividual , :AcademicConcern ;
+    :title "Study planning" ;
+    :description "Difficulty organising study and remembering course material" ;
+    :conceptTag "study_planning" ;
+    skos:altLabel "study plan" , "study" , "revise" , "revision" , "memorise" , "remember" ;
+    :supportedBy :ACAD01 , :ACAD02 ;
+    :relatedTo :AcademicDifficulty , :TimeManagement .
+
+:AcademicDifficulty a owl:NamedIndividual , :AcademicConcern ;
+    :title "Academic difficulty" ;
+    :description "Struggling to understand or keep up with modules" ;
+    :conceptTag "academic_difficulty" ;
+    skos:altLabel "failed" , "fail" , "failure" , "resit" , "falling behind" , "lectures" , "coursework" , "module" , "gpa" ;
+    :supportedBy :ACAD01 , :ACAD02 , :ACAD04 .
+
+:TimeManagement a owl:NamedIndividual , :AcademicConcern ;
+    :title "Time management" ;
+    :description "Not having enough time for study and deadlines" ;
+    :conceptTag "time_management" ;
+    skos:altLabel "no time" , "deadline" , "schedule" , "procrastinate" , "procrastination" , "putting off" , "last minute" , "piling up" , "manage time" ;
+    :supportedBy :ACAD02 , :EXAM02 , :ACAD03 .
+
+:ExamStress a owl:NamedIndividual , :ExamConcern ;
+    :title "Examination stress" ;
+    :description "Worry, anxiety or physical tension about examinations" ;
+    :conceptTag "exam_stress" ;
+    skos:altLabel "exam" , "exams" , "test" , "paper" , "going blank" , "nervous" , "heart races" ;
+    :supportedBy :EXAM01 , :EXAM02 ;
+    :relatedTo :TimeManagement .
+
+:Homesickness a owl:NamedIndividual , :WellbeingConcern ;
+    :title "Homesickness" ;
+    :description "Missing home and family after moving away" ;
+    :conceptTag "homesickness" ;
+    skos:altLabel "homesick" , "miss home" , "miss my family" , "hostel" ;
+    :supportedBy :WELL01 ;
+    :relatedTo :Loneliness .
+
+:Loneliness a owl:NamedIndividual , :WellbeingConcern ;
+    :title "Loneliness" ;
+    :description "Feeling isolated or finding it hard to make friends" ;
+    :conceptTag "loneliness" ;
+    skos:altLabel "lonely" , "alone" , "friends" , "isolated" , "fit in" ;
+    :supportedBy :WELL02 .
+
+:PersistentLowMood a owl:NamedIndividual , :WellbeingConcern ;
+    :title "Persistent low mood" ;
+    :description "Ongoing exhaustion or low mood that affects daily life" ;
+    :conceptTag "low_mood" ;
+    skos:altLabel "nothing feels fun" , "exhausted" , "burnt out" , "low mood" , "hopeless lately" ;
+    :supportedBy :WELL04 ;
+    :relatedTo :Loneliness ;
+    :requiresReferral :KDUCounselling .
+
+:SleepDifficulty a owl:NamedIndividual , :WellbeingConcern ;
+    :title "Sleep difficulty" ;
+    :description "Trouble falling asleep or staying asleep" ;
+    :conceptTag "sleep" ;
+    skos:altLabel "sleep" , "sleeping" , "insomnia" , "awake" , "sleepless" ;
+    :supportedBy :WELL03 ;
+    :relatedTo :ExamStress .
+
+:CareerUncertainty a owl:NamedIndividual , :CareerConcern ;
+    :title "Career uncertainty" ;
+    :description "Unsure about career choices, jobs or internships after graduation" ;
+    :conceptTag "career" ;
+    skos:altLabel "career" , "job" , "internship" , "cv" , "after graduation" ;
+    :supportedBy :SERV03 ;
+    :requiresReferral :KDUCareers .
+
+:FindingSupport a owl:NamedIndividual , :SupportAccessConcern ;
+    :title "Finding support services" ;
+    :description "Wanting to reach a counsellor or support service" ;
+    :conceptTag "counselling_service" ;
+    skos:altLabel "counsellor" , "counselling" , "counseling" , "support service" , "helpline" , "talk to someone" ;
+    :supportedBy :SERV01 ;
+    :requiresReferral :KDUCounselling .
+
+:SevereDistress a owl:NamedIndividual , :WellbeingConcern ;
+    :title "Severe distress" ;
+    :description "Distress where the student may not be safe" ;
+    :conceptTag "crisis_support" ;
+    skos:altLabel "cannot go on" , "no point in living" , "hurt myself" , "end my life" ;
+    :supportedBy :SERV02 ;
+    :hasRiskIndicator :ThoughtsOfSelfHarm .
+
+:ThoughtsOfSelfHarm a owl:NamedIndividual , :RiskIndicator .
+
+
+# ---- Referral services ----
+
+:KDUCounselling a owl:NamedIndividual , :ReferralService ;
+    :title "KDU counselling service" ;
+    :description "Trained counsellors; check the KDU website or your faculty for current contacts" ;
+    :source "https://kdu.ac.lk/?p=28702" ;
+    :eligibility "KDU students" .
+
+:KDUCareers a owl:NamedIndividual , :ReferralService ;
+    :title "KDU Career Guidance Unit" ;
+    :description "Career guidance for KDU students; email cgu@kdu.ac.lk" ;
+    :source "https://units.kdu.ac.lk/career-guidance-unit/" ;
+    :eligibility "KDU students" .
+
+:Helpline1926 a owl:NamedIndividual , :ReferralService ;
+    :title "National Mental Health Helpline 1926" ;
+    :description "Call 1926 (National Institute of Mental Health)" ;
+    :source "https://issuu.com/nimh.angoda/docs/annual_report_2022" ;
+    :eligibility "Members of the public in Sri Lanka" .
+
+
+# ---- Guidance documents ----
+
+:ACAD01 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "Retrieval Practice and Spaced Study" ;
+    :description "Active recall and spacing" ;
+    :source "https://rochester.edu/college/learningcenter/assets/pdf-doc/spaced-retrieval-practice-final.pdf" ;
+    :eligibility "University students" ;
+    :docId "ACAD-01" .
+
+:ACAD02 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "Planning Revision with a Study Cycle" ;
+    :description "Targets and a four-stage cycle" ;
+    :source "https://www.gov.uk/government/publications/coping-with-exam-pressure-a-guide-for-students" ;
+    :eligibility "General methods for students" ;
+    :docId "ACAD-02" .
+
+:EXAM01 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "Recognising and Managing Exam Anxiety" ;
+    :description "Signs and coping methods" ;
+    :source "https://www.gov.uk/government/publications/coping-with-exam-pressure-a-guide-for-students" ;
+    :eligibility "General methods for students" ;
+    :docId "EXAM-01" .
+
+:EXAM02 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "Revision Schedules and Exam Day" ;
+    :description "Scheduling and exam day tips" ;
+    :source "https://www.nhs.uk/mental-health/children-and-young-adults/help-for-teenagers-young-adults-and-students/tips-on-preparing-for-exams" ;
+    :eligibility "Young people; general methods" ;
+    :docId "EXAM-02" .
+
+:WELL01 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "Coping with Homesickness" ;
+    :description "Settling in away from home" ;
+    :source "https://www.liverpool.ac.uk/studentsupport/mental-wellbeing/self-help/name,1270897,en.html" ;
+    :eligibility "Students living away from home" ;
+    :docId "WELL-01" .
+
+:WELL02 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "Loneliness and Connecting with Other Students" ;
+    :description "Ways to meet people" ;
+    :source "https://www.mind.org.uk/information-support/tips-for-everyday-living/student-life/connecting-with-other-students/" ;
+    :eligibility "University students" ;
+    :docId "WELL-02" .
+
+:SERV01 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "Counselling Support at KDU" ;
+    :description "What KDU publishes about counselling" ;
+    :source "https://kdu.ac.lk/?p=28702" ;
+    :eligibility "KDU students" ;
+    :docId "SERV-01" .
+
+:SERV02 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "National Mental Health Helpline 1926" ;
+    :description "National helpline information" ;
+    :source "https://issuu.com/nimh.angoda/docs/annual_report_2022" ;
+    :eligibility "Members of the public in Sri Lanka" ;
+    :docId "SERV-02" .
+
+:ACAD03 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "Overcoming Procrastination" ;
+    :description "procrastination, time management" ;
+    :source "https://bath.ac.uk/guides/overcome-procrastination" ;
+    :eligibility "General study advice; Bath support services do not apply at KDU" ;
+    :docId "ACAD-03" .
+
+:ACAD04 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "After Failing a Module or Exam" ;
+    :description "failed module, resit, setback" ;
+    :source "https://www.hw.ac.uk/uk/students/studies/examinations/reassessment/what-should-i-do-if-i-fail.htm" ;
+    :eligibility "General steps only; KDU resit and repeat rules must be checked with the faculty" ;
+    :docId "ACAD-04" .
+
+:SERV03 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "KDU Career Guidance Unit" ;
+    :description "career guidance, jobs, internships" ;
+    :source "https://units.kdu.ac.lk/career-guidance-unit/" ;
+    :eligibility "KDU cadets and day scholars; confirm details before relying on them" ;
+    :docId "SERV-03" .
+
+:WELL03 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "Sleeping Better" ;
+    :description "sleep, insomnia, exam stress" ;
+    :source "https://www.nhs.uk/every-mind-matters/mental-health-issues/sleep/" ;
+    :eligibility "General adult health advice from the UK; not a diagnosis" ;
+    :docId "WELL-03" .
+
+:WELL04 a owl:NamedIndividual , :GuidanceDocument ;
+    :title "Low Mood and When to Get Help" ;
+    :description "low mood, tiredness, support" ;
+    :source "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/" ;
+    :eligibility "General UK health advice; UK services and numbers are not included" ;
+    :docId "WELL-04" .
